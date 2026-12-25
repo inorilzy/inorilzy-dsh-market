@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>inorilzy 插件市场 · DeepSeek Harness</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-muted: #f0f4f9;
+      --border: #dfe5ef;
+      --text: #151b26;
+      --text-muted: #5b667a;
+      --accent: #3d6df2;
+      --accent-soft: rgba(61, 109, 242, 0.12);
+      --code-bg: #eef2f8;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1117;
+        --surface: #161b22;
+        --surface-muted: #1e2530;
+        --border: #2a3342;
+        --text: #e8edf5;
+        --text-muted: #98a4b8;
+        --accent: #6c9bff;
+        --accent-soft: rgba(108, 155, 255, 0.16);
+        --code-bg: #1c222d;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 15px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .index-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .index-box-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .url-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .url-code {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--code-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-ghost {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hint {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 18px;
+      overflow: hidden;
+    }
+    .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .pkg-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .card-foot {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .card-foot a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .card-foot a:hover { text-decoration: underline; }
+    .spacer { flex: 1; }
+    .small-btn {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .empty {
+      padding: 36px;
+      text-align: center;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="market-title">inorilzy 插件市场</h1>
+        <p class="subtitle" id="market-desc">DeepSeek Harness 个人插件市场索引</p>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="active">中文</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <section class="index-box">
+      <p class="index-box-title" id="index-label">DSH 插件市场索引地址（Format 1）</p>
+      <div class="url-row">
+        <div class="url-code" id="index-url"></div>
+        <button type="button" class="btn" id="copy-index-btn">复制地址</button>
+        <a class="btn btn-ghost" id="raw-json-link" href="./market/index.json" target="_blank" rel="noreferrer" style="text-decoration:none">查看 JSON</a>
+      </div>
+      <p class="hint" id="index-hint"></p>
+    </section>
+
+    <div class="controls">
+      <input type="search" id="search" class="search" placeholder="搜索插件名称、说明、标签..." />
+      <div class="pills" id="categories"></div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+
+    <footer>
+      <span id="stats"></span>
+      <span><a href="https://github.com/inorilzy/inorilzy-dsh-market" target="_blank" rel="noreferrer">GitHub · inorilzy/inorilzy-dsh-market</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const UI = {
+      zh: {
+        indexLabel: "DSH 插件市场索引地址（Format 1）",
+        copy: "复制地址",
+        copied: "已复制",
+        viewJson: "查看 JSON",
+        hint: "在 DeepSeek Harness「插件 → 实验性插件」中启用自定义插件市场，再到「发现 → 添加索引源」粘贴上方地址。",
+        searchPlaceholder: "搜索插件名称、说明、标签...",
+        all: "全部",
+        latest: "最新",
+        dshCompat: "兼容 DSH",
+        versions: "个版本",
+        copySpec: "复制安装源",
+        specCopied: "已复制安装源",
+        repo: "GitHub 仓库",
+        empty: "没有匹配的插件。",
+        loadError: "加载 ./market/index.json 失败：",
+        stats: (p, v) => `共收录 ${p} 个插件，${v} 个已校验版本`,
+      },
+      en: {
+        indexLabel: "DSH Plugin Market Index URL (Format 1)",
+        copy: "Copy URL",
+        copied: "Copied",
+        viewJson: "Raw JSON",
+        hint: "Enable Custom plugin markets in DeepSeek Harness (Plugins → Experimental plugins), then paste this URL in Discover → Add index source.",
+        searchPlaceholder: "Search plugins, descriptions, tags...",
+        all: "All",
+        latest: "Latest",
+        dshCompat: "DSH",
+        versions: "version(s)",
+        copySpec: "Copy install spec",
+        specCopied: "Spec copied",
+        repo: "GitHub",
+        empty: "No matching plugins.",
+        loadError: "Failed to load ./market/index.json: ",
+        stats: (p, v) => `${p} plugin(s), ${v} verified version(s)`,
+      },
+    };
+
+    const indexUrl = new URL("./market/index.json", window.location.href).href;
+    document.getElementById("index-url").textContent = indexUrl;
+
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let category = "";
+    let query = "";
+    let marketData = null;
+
+    function t(key) {
+      return UI[lang][key];
+    }
+
+    function pick(field) {
+      if (typeof field === "string") return field;
+      if (!field || typeof field !== "object") return "";
+      return field[lang] || field.en || Object.values(field)[0] || "";
+    }
+
+    function installSpec(name, ver) {
+      const s = ver.source;
+      if (s.type === "npm") return `${name}@${ver.version}`;
+      const base = s.url.endsWith(".git") ? s.url : `${s.url}.git`;
+      return `git+${base}#${s.commit}${s.path ? `&path:/${s.path}` : ""}`;
+    }
+
+    function formatDate(ts) {
+      return new Date(ts * 1000).toISOString().slice(0, 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStaticText() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll(".lang-switch button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      document.getElementById("index-label").textContent = t("indexLabel");
+      document.getElementById("copy-index-btn").textContent = t("copy");
+      document.getElementById("raw-json-link").textContent = t("viewJson");
+      document.getElementById("index-hint").textContent = t("hint");
+      document.getElementById("search").placeholder = t("searchPlaceholder");
+    }
+
+    function render() {
+      renderStaticText();
+      if (!marketData) return;
+
+      document.getElementById("market-title").textContent = pick(marketData.title);
+      document.getElementById("market-desc").textContent = pick(marketData.description);
+      document.title = `${pick(marketData.title)} · DeepSeek Harness`;
+
+      const cats = marketData.metadata?.categories || {};
+      const usedCats = new Set(marketData.plugins.map((p) => p.metadata?.category).filter(Boolean));
+      const catEl = document.getElementById("categories");
+      catEl.innerHTML = "";
+      const addPill = (id, label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill${category === id ? " active" : ""}`;
+        btn.textContent = label;
+        btn.onclick = () => {
+          category = id;
+          render();
+        };
+        catEl.appendChild(btn);
+      };
+      addPill("", t("all"));
+      for (const [id, def] of Object.entries(cats)) {
+        if (usedCats.has(id)) addPill(id, pick(def.title));
+      }
+
+      const q = query.trim().toLowerCase();
+      const labelsMap = marketData.metadata?.labels || {};
+      const filtered = marketData.plugins.filter((p) => {
+        if (category && p.metadata?.category !== category) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name,
+          pick(p.title),
+          pick(p.description),
+          ...(p.metadata?.keywords || []),
+          ...(p.metadata?.labels || []).map((id) => pick(labelsMap[id]?.title || id)),
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const grid = document.getElementById("grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">${escapeHtml(t("empty"))}</div>`;
+      } else {
+        grid.innerHTML = filtered
+          .map((p) => {
+            const latest = p.versions[0];
+            const iconHtml = p.icon
+              ? `<img src="${escapeHtml(new URL(p.icon, indexUrl).href)}" alt="" />`
+              : escapeHtml((pick(p.title) || p.name).slice(0, 1).toUpperCase());
+            const tags = (p.metadata?.labels || [])
+              .map((id) => `<span class="tag">${escapeHtml(pick(labelsMap[id]?.title || id))}</span>`)
+              .join("");
+            const spec = installSpec(p.name, latest);
+            const compat = latest.engines?.dsh ? `${t("dshCompat")} ${latest.engines.dsh}` : "";
+            const repoUrl = p.repository?.url || p.homepage || "#";
+            return `
+              <article class="card">
+                <div class="card-head">
+                  <div class="icon">${iconHtml}</div>
+                  <div>
+                    <h2 class="card-title">${escapeHtml(pick(p.title) || p.name)}</h2>
+                    <div class="pkg-name">${escapeHtml(p.name)}</div>
+                  </div>
+                </div>
+                <p class="card-desc">${escapeHtml(pick(p.description))}</p>
+                <div class="tags">${tags}</div>
+                <div class="meta-row">
+                  <span>${escapeHtml(t("latest"))}: <strong>v${escapeHtml(latest.version)}</strong> (${formatDate(latest.publishTimestamp)})</span>
+                  ${compat ? `<span>${escapeHtml(compat)}</span>` : ""}
+                  <span>${p.versions.length} ${escapeHtml(t("versions"))}</span>
+                </div>
+                <div class="card-foot">
+                  <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noreferrer">${escapeHtml(t("repo"))}</a>
+                  <span class="spacer"></span>
+                  <button type="button" class="btn btn-ghost small-btn" data-spec="${escapeHtml(spec)}">${escapeHtml(t("copySpec"))}</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll("button[data-spec]").forEach((btn) => {
+          btn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(btn.dataset.spec);
+              btn.textContent = t("specCopied");
+              setTimeout(() => (btn.textContent = t("copySpec")), 1600);
+            } catch {}
+          };
+        });
+      }
+
+      const totalVers = marketData.plugins.reduce((n, p) => n + p.versions.length, 0);
+      document.getElementById("stats").textContent = t("stats")(marketData.plugins.length, totalVers);
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach((btn) => {
+      btn.onclick = () => {
+        lang = btn.dataset.lang;
+        render();
+      };
+    });
+
+    document.getElementById("search").addEventListener("input", (e) => {
+      query = e.target.value;
+      render();
+    });
+
+    document.getElementById("copy-index-btn").onclick = async (e) => {
+      try {
+        await navigator.clipboard.writeText(indexUrl);
+        e.target.textContent = t("copied");
+        setTimeout(() => (e.target.textContent = t("copy")), 1600);
+      } catch {}
+    };
+
+    renderStaticText();
+    fetch("./market/index.json", { cache: "no-cache" })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((data) => {
+        marketData = data;
+        render();
+      })
+      .catch((err) => {
+        document.getElementById("grid").innerHTML = `<div class="empty">${escapeHtml(t("loadError") + err.message)}</div>`;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+{
+  "format": 1,
+  "title": {
+    "en": "inorilzy DSH Plugins",
+    "zh": "inorilzy 插件市场"
+  },
+  "description": {
+    "en": "Personal DeepSeek Harness plugin market maintained by inorilzy, publishing verified git-pinned and npm bundles.",
+    "zh": "由 inorilzy 维护的 DeepSeek Harness 个人插件市场，收录经过校验的自研插件，支持版本检测与一键安装更新。"
+  },
+  "metadata": {
+    "categories": {
+      "orchestration": {
+        "title": {
+          "en": "Agent Orchestration",
+          "zh": "多智能体编排"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "UI & UX",
+          "zh": "界面增强"
+        }
+      },
+      "workflow": {
+        "title": {
+          "en": "Workflow & Tools",
+          "zh": "效率工具"
+        }
+      }
+    },
+    "labels": {
+      "multi-agent": {
+        "title": {
+          "en": "Multi-Agent",
+          "zh": "多智能体"
+        }
+      },
+      "worktree": {
+        "title": {
+          "en": "Git Worktree",
+          "zh": "Git Worktree"
+        }
+      },
+      "dag": {
+        "title": {
+          "en": "DAG",
+          "zh": "任务编排"
+        }
+      },
+      "chat-ui": {
+        "title": {
+          "en": "Chat UI",
+          "zh": "对话界面"
+        }
+      },
+      "navigation": {
+        "title": {
+          "en": "Navigation",
+          "zh": "快捷导航"
+        }
+      },
+      "theme": {
+        "title": {
+          "en": "Theme",
+          "zh": "主题样式"
+        }
+      }
+    },
+    "sortKeys": {
+      "stars": {
+        "title": {
+          "en": "GitHub Stars",
+          "zh": "GitHub 星标"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-agent-teams",
+      "title": {
+        "en": "Agent Teams",
+        "zh": "Agent Teams 多智能体编排"
+      },
+      "description": {
+        "en": "Run a ticket DAG in parallel Git worktrees with per-ticket agent presets, plan review before dispatch, and verified integration.",
+        "zh": "工单 DAG 多智能体编排插件：队长拆票、排依赖，多个 Agent 在独立 Git worktree 中并行执行，支持执行前计划审查、模型配置与自动集成验收。"
+      },
+      "author": "inorilzy",
+      "homepage": "https://github.com/inorilzy/dsh-agent-teams#readme",
+      "repository": {
+        "url": "https://github.com/inorilzy/dsh-agent-teams"
+      },
+      "metadata": {
+        "category": "orchestration",
+        "keywords": [
+          "agent-teams",
+          "dag",
+          "worktree",
+          "multi-agent",
+          "orchestration"
+        ],
+        "labels": [
+          "multi-agent",
+          "worktree",
+          "dag"
+        ],
+        "sortKeys": {
+          "stars": 1
+        }
+      },
+      "versions": [
+        {
+          "version": "0.23.4",
+          "publishTimestamp": 1798162938,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "8fa34e3480b3c18662350200b2f82bd112864ab6"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.23.3",
+          "publishTimestamp": 1798088283,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "3db7b5c203c57b87f21a9291d3516354122b061e"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.23.2",
+          "publishTimestamp": 1797992514,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "a68330446ac9e6462274f84f0ede60d5ca525236"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.23.1",
+          "publishTimestamp": 1797926088,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "a38298578c5933cb6ecce8f271d003b51353c52b"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.23.0",
+          "publishTimestamp": 1797830853,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "5454fa3c7a2fe50789280f6cf9f6ab2343d30d9e"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.22.10",
+          "publishTimestamp": 1797557789,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "b5a7eef8a9fd5cd1be48a05361a4dc1be36f5f97"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.22.9",
+          "publishTimestamp": 1797307365,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "c06198239413e3358a120bcb3f9238336f8afbda"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.22.8",
+          "publishTimestamp": 1797228791,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "ccc0e5225c70cdccda3c0a5b20dba3125af1393f"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.22.7",
+          "publishTimestamp": 1796810318,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "4c5e49a442a1277dc906bf7b2ea31bcc342568c6"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
+          "version": "0.22.6",
+          "publishTimestamp": 1796722263,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "274adef02fce9b82e45bf8c4d72c01c7ce44fdd1"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-user-message-marker",
+      "title": {
+        "en": "User message marker",
+        "zh": "用户消息标记"
+      },
+      "description": {
+        "en": "Gives the bubbles of messages you send (including command inputs such as /goal) a stronger blue tint and shows a matching “My previous message” button at the upper right of the input box, directly below the “Back to bottom” button. Clicking it jumps to the message you sent before the current position, with a brief ring around it; click again to keep going back, or use “Back to bottom” right above it to return. At the earliest loaded message it scrolls to the top and asks you to load earlier messages there first. Turning the plugin off restores the default bubble color and removes the button.",
+        "zh": "把你发送的消息气泡（含 /goal 等命令输入）改成更醒目的蓝色，并在输入框右上方、「回到底部」按钮正下方显示同色的「我的上一条」按钮。点击按钮会跳到当前位置之前你发送的上一条消息，并短暂描边提示；连续点击可逐条向前，想回到最新处直接点上方的「回到底部」。到达已加载的最早一条时会滚到顶部，并提示先点顶部的「加载更早」。关闭插件即恢复默认气泡颜色并移除按钮。"
+      },
+      "icon": "./icons/dsh-user-message-marker.svg",
+      "author": "inorilzy",
+      "homepage": "https://github.com/inorilzy/dsh-user-message-marker#readme",
+      "repository": {
+        "url": "https://github.com/inorilzy/dsh-user-message-marker"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "user-message",
+          "bubble",
+          "marker",
+          "navigation",
+          "chat-ui",
+          "deepseek-harness",
+          "dsh-plugin",
+          "dsh-bundle"
+        ],
+        "labels": [
+          "chat-ui",
+          "navigation",
+          "theme"
+        ],
+        "sortKeys": {
+          "stars": 0
+        }
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798165106,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-user-message-marker",
+            "commit": "62eeb5752408614fc0d499a7dd8e0c994c1b47f2"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}

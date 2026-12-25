@@ -1,0 +1,29 @@
+{
+  "name": "inorilzy-dsh-market",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal DeepSeek Harness (dsh) plugin market index maintained by inorilzy.",
+  "market": {
+    "owner": "inorilzy",
+    "repo": "inorilzy-dsh-market",
+    "site": "https://inorilzy.github.io",
+    "indexPath": "market/index.json"
+  },
+  "scripts": {
+    "build": "node scripts/build-market.mjs && node scripts/render-readme.mjs",
+    "build:market": "node scripts/build-market.mjs",
+    "render": "node scripts/render-readme.mjs",
+    "render:check": "node scripts/render-readme.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "check": "npm run validate && npm run render:check"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.3.0-rc.5",
+    "semver": "7.8.5"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

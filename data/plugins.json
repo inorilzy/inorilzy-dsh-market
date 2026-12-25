@@ -1,0 +1,113 @@
+{
+  "title": {
+    "en": "inorilzy DSH Plugins",
+    "zh": "inorilzy 插件市场"
+  },
+  "description": {
+    "en": "Personal DeepSeek Harness plugin market maintained by inorilzy, publishing verified git-pinned and npm bundles.",
+    "zh": "由 inorilzy 维护的 DeepSeek Harness 个人插件市场，收录经过校验的自研插件，支持版本检测与一键安装更新。"
+  },
+  "metadata": {
+    "categories": {
+      "orchestration": {
+        "title": {
+          "en": "Agent Orchestration",
+          "zh": "多智能体编排"
+        }
+      },
+      "ui": {
+        "title": {
+          "en": "UI & UX",
+          "zh": "界面增强"
+        }
+      },
+      "workflow": {
+        "title": {
+          "en": "Workflow & Tools",
+          "zh": "效率工具"
+        }
+      }
+    },
+    "labels": {
+      "multi-agent": {
+        "title": {
+          "en": "Multi-Agent",
+          "zh": "多智能体"
+        }
+      },
+      "worktree": {
+        "title": {
+          "en": "Git Worktree",
+          "zh": "Git Worktree"
+        }
+      },
+      "dag": {
+        "title": {
+          "en": "DAG",
+          "zh": "任务编排"
+        }
+      },
+      "chat-ui": {
+        "title": {
+          "en": "Chat UI",
+          "zh": "对话界面"
+        }
+      },
+      "navigation": {
+        "title": {
+          "en": "Navigation",
+          "zh": "快捷导航"
+        }
+      },
+      "theme": {
+        "title": {
+          "en": "Theme",
+          "zh": "主题样式"
+        }
+      }
+    },
+    "sortKeys": {
+      "stars": {
+        "title": {
+          "en": "GitHub Stars",
+          "zh": "GitHub 星标"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-agent-teams",
+      "source": {
+        "type": "git",
+        "repo": "inorilzy/dsh-agent-teams",
+        "maxVersions": 10
+      },
+      "title": {
+        "en": "Agent Teams",
+        "zh": "Agent Teams 多智能体编排"
+      },
+      "description": {
+        "en": "Run a ticket DAG in parallel Git worktrees with per-ticket agent presets, plan review before dispatch, and verified integration.",
+        "zh": "工单 DAG 多智能体编排插件：队长拆票、排依赖，多个 Agent 在独立 Git worktree 中并行执行，支持执行前计划审查、模型配置与自动集成验收。"
+      },
+      "author": "inorilzy",
+      "category": "orchestration",
+      "labels": ["multi-agent", "worktree", "dag"],
+      "keywords": ["agent-teams", "dag", "worktree", "multi-agent", "orchestration"]
+    },
+    {
+      "name": "dsh-user-message-marker",
+      "source": {
+        "type": "git",
+        "repo": "inorilzy/dsh-user-message-marker",
+        "maxVersions": 10
+      },
+      "author": "inorilzy",
+      "category": "ui",
+      "labels": ["chat-ui", "navigation", "theme"],
+      "keywords": ["user-message", "bubble", "marker", "navigation", "chat-ui"]
+    }
+  ]
+}
