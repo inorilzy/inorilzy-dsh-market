@@ -113,6 +113,18 @@
       },
       "versions": [
         {
+          "version": "0.23.6",
+          "publishTimestamp": 1798512517,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/inorilzy/dsh-agent-teams",
+            "commit": "0149266823ef682499bcd77b214a2ab8573b518c"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2"
+          }
+        },
+        {
           "version": "0.23.5",
           "publishTimestamp": 1798440204,
           "source": {
@@ -215,18 +227,6 @@
             "type": "git",
             "url": "https://github.com/inorilzy/dsh-agent-teams",
             "commit": "ccc0e5225c70cdccda3c0a5b20dba3125af1393f"
-          },
-          "engines": {
-            "dsh": ">=0.2.2-rc.2"
-          }
-        },
-        {
-          "version": "0.22.7",
-          "publishTimestamp": 1796810318,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/inorilzy/dsh-agent-teams",
-            "commit": "4c5e49a442a1277dc906bf7b2ea31bcc342568c6"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.2"

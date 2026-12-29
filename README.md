@@ -24,7 +24,7 @@ https://inorilzy.github.io/inorilzy-dsh-market/market/index.json
 
 | 包名 | 名称 | 分类 | 最新版本 | DSH 兼容 | 说明 |
 | --- | --- | --- | --- | --- | --- |
-| [`dsh-agent-teams`](https://github.com/inorilzy/dsh-agent-teams) | Agent Teams 多智能体编排 | 多智能体编排 | `v0.23.5` (2026-12-28) | `>=0.2.2-rc.2` | 工单 DAG 多智能体编排插件：队长拆票、排依赖，多个 Agent 在独立 Git worktree 中并行执行，支持执行前计划审查、模型配置与自动集成验收。 |
+| [`dsh-agent-teams`](https://github.com/inorilzy/dsh-agent-teams) | Agent Teams 多智能体编排 | 多智能体编排 | `v0.23.6` (2026-12-29) | `>=0.2.2-rc.2` | 工单 DAG 多智能体编排插件：队长拆票、排依赖，多个 Agent 在独立 Git worktree 中并行执行，支持执行前计划审查、模型配置与自动集成验收。 |
 | [`dsh-user-message-marker`](https://github.com/inorilzy/dsh-user-message-marker) | 用户消息标记 | 界面增强 | `v0.1.0` (2026-12-25) | `>=0.2.2-rc.5` | 把你发送的消息气泡（含 /goal 等命令输入）改成更醒目的蓝色，并在输入框右上方、「回到底部」按钮正下方显示同色的「我的上一条」按钮。点击按钮会跳到当前位置之前你发送的上一条消息，并短暂描边提示；连续点击可逐条向前，想回到最新处直接点上方的「回到底部」。到达已加载的最早一条时会滚到顶部，并提示先点顶部的「加载更早」。关闭插件即恢复默认气泡颜色并移除按钮。 |
 
 ## 新增或更新插件
